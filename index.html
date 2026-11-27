@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SensorBus</title>
+<link rel="stylesheet" href="style/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="auth-mode">
+
+<!-- ETAPA 1: APRESENTAÇÃO E LOGIN -->
+<div class="auth-app" id="auth-app">
+
+  <section class="tela centro ativa">
+    <img class="brand-logo" src="img/logo.png" alt="Logo SensorBus">
+    <h1>SensorBus</h1>
+    <button class="auth-button pill" data-ir="1">Localize o seu caminho</button>
+    <p class="auth-footer">Acompanhe o seu filho na melhor jornada de viagem</p>
+  </section>
+
+  <section class="tela">
+    <h2>Sua criança segura durante todo o trajeto.</h2>
+    <p class="auth-sub">Acompanhe a entrada, saída e localização do ônibus em tempo real.</p>
+    <div class="auth-illustration">
+      <svg viewBox="0 0 300 220" fill="none" aria-label="Ilustração de ônibus escolar">
+        <path d="M20 190 C80 130 130 190 190 140 S260 90 280 60" stroke="#3a66d8" stroke-width="2" stroke-dasharray="5 5"/>
+        <circle cx="30" cy="150" r="7" fill="#3a66d8"/><circle cx="270" cy="55" r="6" fill="#3a66d8"/>
+        <g transform="translate(70 70)"><rect width="150" height="70" rx="12" fill="#2f5fd0"/>
+          <rect x="12" y="12" width="126" height="26" rx="5" fill="#0b1a45"/>
+          <g fill="#6f9bff"><rect x="16" y="16" width="26" height="18" rx="3"/><rect x="48" y="16" width="26" height="18" rx="3"/><rect x="80" y="16" width="26" height="18" rx="3"/><rect x="112" y="16" width="22" height="18" rx="3"/></g>
+          <circle cx="35" cy="72" r="12" fill="#0b1a45"/><circle cx="115" cy="72" r="12" fill="#0b1a45"/></g>
+      </svg>
+    </div>
+    <button class="auth-button" data-ir="2">Prosseguir</button>
+    <div class="dots" data-on="0"></div>
+    <p class="auth-footer">Acompanhe o seu filho na melhor jornada de viagem</p>
+  </section>
+
+  <section class="tela">
+    <h2>Receba alertas automaticamente</h2>
+    <p class="auth-sub">Saiba quando sua criança entrou no ônibus e quando chegou à escola.</p>
+    <div class="auth-illustration">
+      <svg viewBox="0 0 300 240" fill="none" aria-label="Ilustração de notificações">
+        <rect x="80" y="10" width="140" height="225" rx="22" fill="#0a1638" stroke="#4f7be0" stroke-width="3"/>
+        <circle cx="130" cy="75" r="22" fill="#1d4ed8"/><path d="M130 62v14m-6 6h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <rect x="150" y="55" width="80" height="34" rx="8" fill="#e8eefc"/><rect x="158" y="63" width="54" height="5" rx="2" fill="#7a8bb5"/><rect x="158" y="74" width="40" height="5" rx="2" fill="#aab6d6"/>
+        <circle cx="150" cy="160" r="20" stroke="#2f5fd0" stroke-width="3"/><circle cx="150" cy="154" r="6" stroke="#2f5fd0" stroke-width="3"/>
+      </svg>
+    </div>
+    <button class="auth-button" data-ir="3">Prosseguir</button>
+    <div class="dots" data-on="1"></div>
+    <p class="auth-footer">Acompanhe o seu filho na melhor jornada de viagem</p>
+  </section>
+
+  <section class="tela">
+    <h2>Acompanhe o trajeto</h2>
+    <p class="auth-sub">Veja onde o ônibus está e receba alertas quando houver uma parada inesperada.</p>
+    <div class="auth-illustration">
+      <svg viewBox="0 0 300 240" fill="none" aria-label="Ilustração de rota">
+        <g stroke="#1b3a8a" stroke-width="1"><path d="M0 60h300M0 120h300M0 180h300M60 0v240M140 0v240M220 0v240"/></g>
+        <path d="M40 200 L110 150 L150 160 L200 100 L260 70" stroke="#ff7a2f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M150 160 L200 100 L260 70" stroke="#3a8bff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="40" cy="200" r="8" fill="#3a8bff"/><circle cx="110" cy="150" r="7" fill="#ff7a2f"/>
+        <rect x="235" y="45" width="40" height="40" rx="8" fill="#f5b400"/>
+      </svg>
+    </div>
+    <button class="auth-button" data-ir="4">Continuar</button>
+    <div class="dots" data-on="2"></div>
+    <p class="auth-footer">Acompanhe o seu filho na melhor jornada de viagem</p>
+  </section>
+
+  <section class="tela centro login-screen">
+    <img class="brand-logo login-logo" src="img/logo.png" alt="Logo SensorBus">
+    <h1 class="login-title">SensorBus</h1>
+    <div class="auth-form" id="login">
+      <label for="email">E-mail:</label>
+      <input id="email" type="email" autocomplete="email" placeholder="Digite seu e-mail">
+      <label for="senha">Senha:</label>
+      <input id="senha" type="password" autocomplete="current-password" placeholder="Digite sua senha">
+      <button class="auth-button" id="entrar" type="button">Entrar no painel</button>
+      <p class="login-note" id="login-feedback" role="alert"></p>
+      <button class="social" type="button"><span class="ic">☎</span> Continuar com número de telefone</button>
+      <button class="social" type="button"><span class="ic google-mark">G</span> Continuar com Google</button>
+      <button class="social" type="button"><span class="ic facebook-mark">f</span> Continuar com Facebook</button>
+      <p class="cad">Não tem login? <a href="#" id="signup-link">Inscreva-se aqui</a></p>
+      <p class="login-note">Acesse com seu e-mail e senha cadastrados.</p>
+    </div>
+    <p class="auth-footer">Acompanhe o seu filho na melhor jornada de viagem</p>
+  </section>
+</div>
+
+<!-- ETAPA 2: PAINEL DOS PAIS (aparece após o login demonstrativo) -->
+<div id="dashboard" class="dashboard" hidden>
+  <aside class="sidebar">
+    <div class="dash-logo">
+      <div class="logo-icon">S</div>
+      <h2>Sensor<span>Bus</span></h2>
+    </div>
+    <nav>
+      <a href="#inicio" class="active">⌂ <span>Início</span></a>
+      <a href="#historico">◷ <span>Histórico</span></a>
+      <a href="#rota">⌁ <span>Localização</span></a>
+      <a href="#pulseira">▣ <span>Pulseira</span></a>
+      <a href="#configuracoes">⚙️ <span>Configurações</span></a>
+    </nav>
+    <div class="sidebar-footer">
+      <p>SensorBus</p>
+      <small>Transporte escolar inteligente</small>
+      <button class="logout-button" id="sair">Sair da conta</button>
+    </div>
+  </aside>
+
+  <main class="main-content" id="inicio">
+    <header class="topbar">
+      <div>
+        <h1>Painel dos Pais</h1>
+        <p>Acompanhe o transporte escolar em tempo real.</p>
+      </div>
+      <div class="profile">
+        <div class="avatar" id="profile-avatar">SB</div>
+        <div><strong id="profile-name">Responsável</strong><small id="profile-role">Responsável</small></div>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <div><h2 id="welcome-name">Olá! 👋</h2><p>Aqui você acompanha todas as informações do transporte.</p></div>
+      <span class="date" id="current-date"></span>
+    </section>
+
+    <section class="student-card">
+      <div class="student-info">
+        <div class="student-avatar">👦</div>
+        <div><small>ALUNO CADASTRADO</small><h2 id="student-name">Carregando aluno...</h2><p id="student-school">Informações vinculadas ao cadastro</p></div>
+      </div>
+      <div class="student-id"><small>IDENTIFICAÇÃO</small><strong id="student-id">—</strong></div>
+    </section>
+
+    <section class="section-title">
+      <h2>Status do transporte</h2><p>Última atualização do sistema</p>
+    </section>
+
+    <section class="status-card">
+      <div class="status-indicator"><span class="status-dot" id="status-dot"></span><span id="status-label">AGUARDANDO DADOS</span></div>
+      <h2 id="status-title">Consultando transporte...</h2>
+      <p id="status-description">Os dados serão carregados após o login.</p>
+      <div class="status-details">
+        <div><small>Último evento</small><strong id="last-event-time">—</strong></div>
+        <div><small>Veículo</small><strong id="vehicle-plate">—</strong></div>
+        <div><small>Situação</small><strong id="transport-state">—</strong></div>
+      </div>
+    </section>
+
+    <section class="dashboard-grid">
+      <div class="panel" id="historico">
+        <div class="panel-header"><h2>Última movimentação</h2><span id="history-date">—</span></div>
+        <div id="history-content"><div class="history-item">
+          <div class="history-icon green">↗️</div>
+          <div><strong>Embarque confirmado</strong><p>Aluno entrou no transporte escolar.</p></div>
+          <time>07:15</time>
+        </div>
+        <div class="history-item">
+          <div class="history-icon blue">⌂</div>
+          <div><strong>Saída para escola</strong><p>Transporte iniciou o percurso.</p></div>
+          <time>07:20</time>
+        </div>
+        <div class="history-item pending">
+          <div class="history-icon orange">⌖</div>
+          <div><strong>Chegada à escola</strong><p>Aguardando confirmação.</p></div>
+          <time>--:--</time>
+        </div></div>
+      </div>
+
+      <div class="panel route-panel" id="rota">
+        <div class="panel-header"><h2>Informações da rota</h2></div>
+        <div class="route-placeholder" id="route-placeholder">
+          <div class="route-symbol">⌖</div><h3 id="route-title">Localização indisponível</h3><p id="route-description">A posição aparecerá quando o aluno estiver no ônibus.</p>
+        </div>
+        <div class="route-info">
+          <div><small>Latitude</small><strong id="route-lat">—</strong></div>
+          <div><small>Longitude</small><strong id="route-lon">—</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bracelet-card" id="pulseira">
+      <div><h2>Pulseira de identificação</h2><p>Dispositivo vinculado ao cadastro do aluno.</p><strong class="bracelet-status" id="bracelet-status">● Consultando status</strong><p id="bracelet-note" class="small-note"></p><button class="logout-button bracelet-action" id="toggle-bracelet" type="button">Bloquear pulseira</button></div>
+      <div class="bracelet-icon">▣</div>
+    </section>
+
+    <section id="configuracoes" class="settings-note" aria-label="Configurações">
+      <strong>Configurações</strong>
+      <p>As opções de configuração da conta poderão ser adicionadas aqui.</p>
+    </section>
+
+    <footer><p>© 2026 SensorBus — Transporte escolar inteligente.</p></footer>
+  </main>
+</div>
+
+
+<div id="driver-dashboard" class="dashboard driver-dashboard" hidden>
+ <aside class="sidebar"><div class="dash-logo"><div class="logo-icon">S</div><h2>Sensor<span>Bus</span></h2></div>
+  <nav class="driver-nav">
+   <a href="#motorista-inicio" class="active">⌂ <span>Visão geral</span></a>
+   <a href="#motorista-leituras">▣ <span>Leitura de pulseira</span></a>
+   <a href="#motorista-localizacao">⌖ <span>Localização</span></a>
+   <a href="#motorista-alertas">⚠ <span>Enviar alerta</span></a>
+  </nav><div class="sidebar-footer"><p>SensorBus</p><small>Área do motorista</small><button class="logout-button" id="sair-motorista">Sair da conta</button></div>
+ </aside>
+ <main class="main-content" id="motorista-inicio">
+  <header class="topbar"><div><h1>Painel do Motorista</h1><p>Gerencie as leituras e acompanhe o transporte escolar.</p></div>
+   <div class="profile"><div class="avatar" id="driver-avatar">MO</div><div><strong id="driver-name">Motorista</strong><small>Motorista</small></div></div></header>
+  <section class="welcome driver-welcome"><div><h2 id="driver-greeting">Olá, motorista! 👋</h2><p>Tenha uma boa viagem. Dirija com segurança.</p></div><span class="date" id="driver-date"></span></section>
+  <section class="driver-summary-grid">
+   <article class="driver-stat-card"><span class="driver-stat-icon">🚌</span><small>Veículo vinculado</small><strong id="driver-vehicle">#—</strong><p>Identificação recebida no login</p></article>
+   <article class="driver-stat-card"><span class="driver-stat-icon">▣</span><small>Leituras nesta sessão</small><strong id="driver-reading-count">0</strong><p>Embarques e desembarques registrados</p></article>
+   <article class="driver-stat-card"><span class="driver-stat-icon">⌖</span><small>Compartilhamento GPS</small><strong id="gps-status">Desativado</strong><p id="gps-updated">A localização só será enviada quando ativada.</p></article>
+  </section>
+  <section class="section-title"><h2>Acesso rápido</h2><p>Ferramentas para o dia a dia da rota</p></section>
+  <section class="driver-quick-grid">
+   <a class="driver-quick-card" href="#motorista-leituras"><span>▣</span><div><strong>Registrar leitura</strong><p>Informe o código da pulseira para registrar embarque ou desembarque.</p></div><b>→</b></a>
+   <a class="driver-quick-card" href="#motorista-localizacao"><span>⌖</span><div><strong>Enviar localização</strong><p>Compartilhe a posição do veículo durante o trajeto.</p></div><b>→</b></a>
+   <a class="driver-quick-card" href="#motorista-alertas"><span>⚠</span><div><strong>Enviar alerta</strong><p>Comunique atraso, trânsito, parada ou acidente.</p></div><b>→</b></a>
+  </section>
+  <section class="driver-content-grid">
+   <section class="panel driver-panel" id="motorista-leituras"><div class="panel-header"><h2>Leitura da pulseira</h2><span>RFID</span></div>
+    <p class="driver-help">Digite ou leia com o equipamento RFID o código da pulseira. O sistema identifica o evento pelo código da frente ou do verso.</p>
+    <form id="driver-reading-form" class="driver-form"><label for="rfid-code">Código da pulseira</label><input id="rfid-code" type="text" placeholder="Ex.: PUL-001-F" autocomplete="off" required><button class="driver-primary-button" id="register-reading" type="submit">Registrar leitura</button><p class="driver-feedback" id="reading-feedback" role="status"></p></form>
+    <div class="driver-session-history"><h3>Leituras desta sessão</h3><div id="driver-reading-list"><p class="empty-state">Nenhuma leitura registrada nesta sessão.</p></div></div>
+   </section>
+   <section class="panel driver-panel" id="motorista-localizacao"><div class="panel-header"><h2>Localização do veículo</h2><span>GPS</span></div>
+    <div class="gps-display"><div class="gps-pulse">⌖</div><div><strong id="gps-panel-title">Localização desativada</strong><p id="gps-panel-description">Ative o compartilhamento para enviar sua posição ao sistema.</p></div></div>
+    <div class="gps-coordinates"><div><small>Latitude</small><strong id="driver-latitude">—</strong></div><div><small>Longitude</small><strong id="driver-longitude">—</strong></div><div><small>Velocidade</small><strong id="driver-speed">—</strong></div></div>
+    <div class="gps-actions"><button class="driver-primary-button" id="start-gps" type="button">Iniciar compartilhamento</button><button class="driver-secondary-button" id="stop-gps" type="button" disabled>Parar</button></div>
+    <p class="driver-feedback" id="gps-feedback" role="status"></p><p class="driver-help">O navegador solicitará permissão de localização. O envio depende de GPS disponível e conexão com a internet.</p>
+   </section>
+   <section class="panel driver-panel driver-alert-panel" id="motorista-alertas"><div class="panel-header"><h2>Enviar alerta</h2><span>COMUNICAÇÃO</span></div>
+    <p class="driver-help">Selecione o tipo de ocorrência e informe o código da pulseira relacionado ao alerta.</p>
+    <form id="driver-alert-form" class="driver-form"><label for="alert-code">Código da pulseira</label><input id="alert-code" type="text" placeholder="Ex.: PUL-001-F" required>
+     <label for="alert-type">Tipo de alerta</label><select id="alert-type" required><option value="atraso">Atraso</option><option value="parada">Parada</option><option value="acidente">Acidente</option><option value="transito">Trânsito</option></select>
+     <label for="alert-reason">Descrição / motivo</label><textarea id="alert-reason" rows="3" placeholder="Descreva brevemente a ocorrência..."></textarea><button class="driver-primary-button" id="send-alert" type="submit">Enviar alerta</button><p class="driver-feedback" id="alert-feedback" role="status"></p>
+    </form><p class="driver-help">O endpoint atual aceita o alerta, mas o envio de notificações aos responsáveis ainda está simulado no back-end.</p>
+   </section>
+  </section><footer><p>© 2026 SensorBus — Transporte escolar inteligente.</p></footer>
+ </main>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

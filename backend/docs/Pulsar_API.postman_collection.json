@@ -1,0 +1,168 @@
+{
+  "info": {
+    "name": "Pulsar API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost/pulsar-api"
+    }
+  ],
+  "item": [
+    {
+      "name": "Login (pai)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/login.php",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"pai@teste.com\",\n  \"senha\": \"123456\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Login (motorista)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/login.php",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"motorista@teste.com\",\n  \"senha\": \"123456\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Leitura - embarque (frente)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/registrar_leitura.php",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_pulseira\": \"PUL-001-F\",\n  \"tipo_evento\": \"embarque\",\n  \"id_veiculo\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Leitura - desembarque (verso)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/registrar_leitura.php",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_pulseira\": \"PUL-001-V\",\n  \"tipo_evento\": \"desembarque\",\n  \"id_veiculo\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Leitura - pulseira bloqueada (403)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/registrar_leitura.php",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"codigo_pulseira\": \"PUL-002-F\",\n  \"id_veiculo\": 1\n}"
+        }
+      }
+    },
+    {
+      "name": "Status por responsavel",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/status_aluno.php?id_responsavel=1"
+      }
+    },
+    {
+      "name": "Status por aluno",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/status_aluno.php?id_aluno=1"
+      }
+    },
+    {
+      "name": "Bloquear pulseira",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/bloquear_pulseira.php",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_aluno\": 2,\n  \"status\": \"bloqueada\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Ativar pulseira",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base}}/bloquear_pulseira.php",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_aluno\": 2,\n  \"status\": \"ativa\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Alerta - motorista",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base}}/alertar.php",
+          "host": ["{{base}}"],
+          "path": ["alertar.php"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id_motorista\": 2,\n  \"codigo_pulseira\": \"PUL-001-F\",\n  \"tipo\": \"atraso\",\n  \"motivo\": \"Atraso na rota para a escola\"\n}"
+        }
+      }
+    }
+  ]
+}
